@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Internship Journey | Nurin Imanina</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2>My Internship Diary ♡</h2>
+
+            <a href="index.html">Back to Resume ↗</a>
+        </nav>
+    </header>
+
+    <section class="internship-hero">
+        <p>MY PROFESSIONAL JOURNEY</p>
+        <h1>My Internship Journey</h1>
+        <h3>AM2 Global Trading</h3>
+        <p>A little chapter of learning, growing and gaining real-world experience.</p>
+</section>
+
+<section class="internship-intro">
+    <h2>A New Chapter of Learning ♡</h2>
+    <p>
+        During my industrial training at AM2 Global Trading,
+        I had the opportunity to gain valuable working experience,
+        develop new skills and learn more about the professional
+        working environment.
+    </p>
+</section>
+
+<section class="internship-details">    
+	<h2>Where My Journey Began ♡</h2>
+
+    <div class="internship-info">
+        <div>
+            <h3>Company</h3>
+            <p>AM2 Global Trading</p>
+        </div>
+
+        <div>
+            <h3>Department</h3>
+            <p>Information Technology (IT)</p>
+        </div>
+
+        <div>
+            <h3>Duration</h3>
+            <p>8 Weeks</p>
+        </div>
+    </div>
+</section>
+<section class="internship-tasks">
+    <h2>Things I Learned & Did ♡</h2>
+    <p class="task-subtitle">A glimpse of my daily responsibilities and experiences.</p>
+
+    <div class="task-list">
+        <div class="task-card">
+            <h3>01. Data Management</h3>
+            <p>Entering and updating information using Microsoft Excel.</p>
+        </div>
+
+        <div class="task-card">
+            <h3>02. Document Organisation</h3>
+            <p>Sorting, arranging and compiling receipts and documents.</p>
+        </div>
+
+        <div class="task-card">
+            <h3>03. Financial Records</h3>
+            <p>Recording petty cash expenses and preparing monthly reports.</p>
+        </div>
+
+        <div class="task-card">
+            <h3>04. IT Support</h3>
+            <p>Assisting with computer setup, troubleshooting and technical tasks.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Internship Memories -->
+<section class="internship-gallery">
+
+    <div class="internship-gallery-heading">
+        <p>CAPTURED MOMENTS</p>
+        <h2>My Internship Memories ♡</h2>
+        <p>A collection of little moments from my working journey.</p>
+    </div>
+
+    <div class="internship-photo-grid">
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship1.jpg" alt="Internship memory 1">
+            <p>Daily Office Moments ♡</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship2.jpg" alt="Internship memory 2">
+            <p>Learning Through Experience</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship3.jpg" alt="Internship memory 3">
+            <p>Document Organisation</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship4.jpg" alt="Internship memory 4">
+            <p>Workplace Memories</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship5.jpg" alt="Internship memory 5">
+            <p>My Daily Responsibilities</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship6.jpg" alt="Internship memory 6">
+            <p>Behind the Scenes</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship7.jpg" alt="Internship memory 7">
+            <p>Little Things I Learned</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship8.jpg" alt="Internship memory 8">
+            <p>Memories at Work</p>
+        </div>
+
+        <div class="internship-photo">
+            <img src="internship-photos/internship9.jpg" alt="Internship memory 9">
+            <p>A Chapter to Remember ♡</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Internship Closing -->
+<section class="internship-closing">
+
+    <p class="closing-label">UNTIL THE NEXT CHAPTER</p>
+
+    <h2>And That's a Wrap! ♡</h2>
+
+    <p class="closing-message">
+        Every experience, every lesson and every little moment
+        will always be a part of my journey.
+        Thank you, AM2 Global Trading, for the memories.
+    </p>
+
+    <p class="closing-signature">With love, Nurin ♡</p>
+
+    <a href="index.html" class="closing-button">
+        Back to My Resume ↗
+    </a>
+
+</section>
+
+<!-- Image Lightbox -->
+<div id="imageLightbox" class="image-lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImage" src="" alt="Enlarged internship memory">
+    <p id="lightboxCaption"></p>
+</div>
+
+<script>
+const internshipPhotos = document.querySelectorAll(".internship-photo img");
+let currentImageIndex = 0;
+const lightbox = document.getElementById("imageLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const closeLightbox = document.querySelector(".lightbox-close");
+
+internshipPhotos.forEach(photo => {
+    photo.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        lightboxImage.src = photo.src;
+        lightboxCaption.textContent =
+            photo.parentElement.querySelector("p").textContent;
+    });
+});
+internshipPhotos.forEach((photo, index) => {
+    photo.addEventListener("click", () => {
+        currentImageIndex = index;
+    });
+});
+closeLightbox.addEventListener("click", () => {
+    lightbox.style.display = "none";
+});
+
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+        lightbox.style.display = "none";
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") {
+    currentImageIndex = (currentImageIndex + 1) % internshipPhotos.length;
+    internshipPhotos[currentImageIndex].click();
+}
+
+if (event.key === "ArrowLeft") {
+    currentImageIndex = (currentImageIndex - 1 + internshipPhotos.length) % internshipPhotos.length;
+    internshipPhotos[currentImageIndex].click();
+}
+if (event.key === "Escape") {
+        lightbox.style.display = "none";
+    }
+});
+</script>
+<script>
+const revealElements = document.querySelectorAll(
+    'section, .internship-info > div, .task-card, .internship-photo'
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+</script>
+<div class="music-player">
+    <audio id="backgroundMusic" loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton" type="button">
+        ♫ Play Music
+    </button>
+</div>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+music.volume = 0.25;
+
+musicButton.addEventListener("click", () => {
+    if (music.paused) {
+        music.play().then(() => {
+            musicButton.textContent = "♫ Pause Music";
+        }).catch(error => {
+            alert("Unable to play music. Please check your MP3 file.");
+        });
+    } else {
+        music.pause();
+        musicButton.textContent = "♫ Play Music";
+    }
+});
+</script>
+</body>
+</html>

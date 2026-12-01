@@ -26,6 +26,7 @@
             <a href="#experience">Experience</a>
             <a href="#gallery">Gallery</a>
             <a href="#contact">Contact</a>
+	    <a href="internship.html">Internship Diary ♡</a>
         </div>
     </nav>
 
@@ -131,7 +132,7 @@
 
     <div class="spotify-container">
         <iframe
-            src="https://open.spotify.com/embed/playlist/43yPKzihEqE3BXVNxQZ4W2?utm_source=generator"
+            src="https://open.spotify.com/embed/playlist/2p7jOZLZUhvMKAZCk7BPIu"
             width="100%"
             height="352"
             frameborder="0"
@@ -147,32 +148,61 @@
 
 </section>
 <!-- Education Section -->
-    <section id="education" class="education-section">
+    
+<!-- Education Section -->
 
-        <div class="section-heading">
-            <p class="eyebrow">MY ACADEMIC JOURNEY</p>
-            <h2>Education</h2>
-            <p><p>My academic journey, achievements and milestones.</p></p>
-        </div>
+<!-- Education Section -->
+<section id="education" class="education-section">
 
-        
-<div class="education-card">
-    <span class="year">CURRENTLY STUDYING · SEMESTER 5</span>
-    <h3>Universiti Teknologi MARA (UiTM)</h3>
-    <p>Diploma in Information Management</p>
-    <p>Faculty of Information Science</p>
-    <p>UiTM Cawangan Johor, Kampus Segamat</p>
-</div>
+    <div class="section-heading">
+        <p class="eyebrow">MY ACADEMIC JOURNEY</p>
+        <h2>Education</h2>
+        <p>My academic journey, achievements and milestones.</p>
+    </div>
 
+    <!-- Primary School -->
+    <div class="education-card">
+        <span class="year">PRIMARY EDUCATION</span>
+        <h3>Primary School Achievement</h3>
+        <p>UPSR Examination</p>
+        <p>Achieved 5A 1B.</p>
+    </div>
 
-        <div class="education-card">
-            <span class="year">ACADEMIC RECOGNITION</span>
-            <h3>Dean's List Award</h3>
-            <p>Semester 2 · Diploma in Information Management</p>
-	  <p>Recognised for academic excellence and consistent dedication to academic performance.</p>
-        </div>
+    <!-- Religious Education -->
+    <div class="education-card">
+        <span class="year">ISLAMIC RELIGIOUS EDUCATION</span>
+        <h3>Religious School Achievement</h3>
+        <p>UPKK: 8A</p>
+        <p>SDEA Examination</p>
+        <p>Darjah Khas: Pangkat 1</p>
+    </div>
 
-    </section>
+    <!-- Secondary School -->
+    <div class="education-card">
+        <span class="year">SECONDARY EDUCATION</span>
+        <h3>Secondary School Achievement</h3>
+        <p>SPM Examination</p>
+        <p>Achieved 7A 2B.</p>
+    </div>
+
+    <!-- University -->
+    <div class="education-card">
+        <span class="year">2024 - PRESENT</span>
+        <h3>Universiti Teknologi MARA (UiTM)</h3>
+        <p>Diploma in Information Management</p>
+        <p>Faculty of Information Science, UiTM Cawangan Johor, Kampus Segamat.</p>
+    </div>
+
+    <!-- Academic Recognition -->
+    <div class="education-card">
+        <span class="year">ACADEMIC RECOGNITION</span>
+        <h3>Academic Achievement</h3>
+        <p>Diploma in Information Management</p>
+        <p>Maintained a strong academic CGPA throughout my studies.</p>
+    </div>
+
+</section>
+
 
     <!-- Experience Section -->
     <section id="experience" class="experience-section">
@@ -257,8 +287,8 @@
         </div>
 
         <div class="achievement-card">
-            <h3>Academic Excellence</h3>
-            <p>Dean's List Award — Part 2</p>
+            <h3>Best Student Award</h3>
+            <p>Recognised as the Best Student during my secondary school years at SMK.</p>
         </div>
 
         <div class="achievement-card">
@@ -340,5 +370,58 @@
     <!-- Back to Top Button -->
     <a href="#home" class="back-to-top" aria-label="Back to top">↑</a>
 
+<script>
+const revealElements = document.querySelectorAll(
+    'section, .education-card, .experience-card, .gallery-item, .skill, .achievement-card'
+);
+
+revealElements.forEach(element => {
+    element.classList.add("reveal");
+});
+
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+</script>
+<div class="music-player">
+    <audio id="backgroundMusic" loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicButton" type="button">
+        ♫ Play Music
+    </button>
+</div>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+music.volume = 0.25;
+
+musicButton.addEventListener("click", () => {
+    if (music.paused) {
+        music.play().then(() => {
+            musicButton.textContent = "♫ Pause Music";
+        }).catch(error => {
+            alert("Unable to play music. Please check your MP3 file.");
+        });
+    } else {
+        music.pause();
+        musicButton.textContent = "♫ Play Music";
+    }
+});
+</script>
 </body>
 </html>
